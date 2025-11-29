@@ -1,0 +1,70 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <AssemblyName>OMNIA</AssemblyName>
+    <RootNamespace>OMNIA</RootNamespace>
+    <ApplicationIcon>Assets\omnia.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="LibreHardwareMonitorLib" Version="0.9.3" />
+    <PackageReference Include="LiveCharts.Wpf" Version="0.9.7" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.0" />
+    <PackageReference Include="Microsoft.VisualBasic" Version="10.3.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Models\" />
+    <Folder Include="ViewModels\" />
+    <Folder Include="Views\" />
+    <Folder Include="Services\" />
+    <Folder Include="Utils\" />
+    <Folder Include="Resources\Fonts\" />
+    <Folder Include="Resources\Images\" />
+    <Folder Include="Resources\Styles\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Configuration -->
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Gaming Platform Logos -->
+    <Resource Include="Assets\Logos\steam.png" />
+    <Resource Include="Assets\Logos\epic.png" />
+    <Resource Include="Assets\Logos\gog.png" />
+    <Resource Include="Assets\Logos\xbox.png" />
+    <Resource Include="Assets\Logos\origin.png" />
+    <Resource Include="Assets\Logos\ubisoft.png" />
+    <Resource Include="Assets\Logos\battlenet.png" />
+    <Resource Include="Assets\Logos\rockstar.png" />
+    <Resource Include="Assets\Logos\riot.png" />
+    <Resource Include="Assets\Logos\paradox.png" />
+    <Resource Include="Assets\Logos\amazon.png" />
+    <Resource Include="Assets\Logos\itch.png" />
+    <Resource Include="Assets\Logos\humble.png" />
+    <!-- Communication Logos -->
+    <Resource Include="Assets\Logos\discord.png" />
+    <Resource Include="Assets\Logos\teamspeak.png" />
+    <Resource Include="Assets\Logos\guilded.png" />
+    <!-- Streaming Logos -->
+    <Resource Include="Assets\Logos\obs.png" />
+    <Resource Include="Assets\Logos\twitch.png" />
+    <Resource Include="Assets\Logos\youtube.png" />
+    <Resource Include="Assets\Logos\kick.png" />
+    <!-- Utility Logos -->
+    <Resource Include="Assets\Logos\nvidia.png" />
+    <Resource Include="Assets\Logos\amd.png" />
+    <Resource Include="Assets\Logos\msi.png" />
+    <Resource Include="Assets\Logos\razer.png" />
+  </ItemGroup>
+
+</Project>

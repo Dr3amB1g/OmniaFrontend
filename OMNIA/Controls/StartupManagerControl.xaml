@@ -1,0 +1,141 @@
+<UserControl x:Class="OMNIA.Controls.StartupManagerControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:utils="clr-namespace:OMNIA.Utils"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="800"
+             Background="#1E1E1E">
+
+    <UserControl.Resources>
+        <utils:EnableDisableTextConverter x:Key="EnableDisableTextConverter"/>
+
+        <Style x:Key="HeaderTextStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#E8E8E8"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="CellTextStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#CCCCCC"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="8,4"/>
+        </Style>
+
+        <Style x:Key="StatusTextStyle" TargetType="TextBlock" BasedOn="{StaticResource CellTextStyle}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsEnabled}" Value="True">
+                    <Setter Property="Text" Value="Enabled"/>
+                    <Setter Property="Foreground" Value="#4EC9B0"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsEnabled}" Value="False">
+                    <Setter Property="Text" Value="Disabled"/>
+                    <Setter Property="Foreground" Value="#D16969"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Info Bar -->
+        <Border Grid.Row="0" Background="#2D2D30" CornerRadius="4" Padding="12,8" Margin="0,0,0,12">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="" FontFamily="Segoe MDL2 Assets" FontSize="16"
+                          Foreground="#4EC9B0" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBlock Style="{StaticResource CellTextStyle}" Opacity="0.9">
+                    <Run Text="Startup programs: "/>
+                    <Run Text="{Binding StartupPrograms.Count, Mode=OneWay}" FontWeight="SemiBold" Foreground="#4EC9B0"/>
+                    <Run Text=" • "/>
+                    <Run Text="Right-click to enable/disable"/>
+                </TextBlock>
+            </StackPanel>
+        </Border>
+
+        <!-- Column Headers -->
+        <Border Grid.Row="1" Background="#2D2D30" Padding="8,12" CornerRadius="4,4,0,0" BorderBrush="#404040" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MinWidth="200"/>
+                    <ColumnDefinition Width="*" MinWidth="150"/>
+                    <ColumnDefinition Width="120"/>
+                    <ColumnDefinition Width="100"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="Name" Style="{StaticResource HeaderTextStyle}" Margin="8,0,0,0"/>
+                <TextBlock Grid.Column="1" Text="Publisher" Style="{StaticResource HeaderTextStyle}"/>
+                <TextBlock Grid.Column="2" Text="Status" Style="{StaticResource HeaderTextStyle}"/>
+                <TextBlock Grid.Column="3" Text="Location" Style="{StaticResource HeaderTextStyle}"/>
+            </Grid>
+        </Border>
+
+        <!-- Startup Programs List -->
+        <Border Grid.Row="2" Background="#252526" CornerRadius="0,0,4,4" BorderBrush="#404040" BorderThickness="1">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <ItemsControl x:Name="StartupItemsControl" ItemsSource="{Binding StartupPrograms}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="Transparent" BorderBrush="#333333" BorderThickness="0,0,0,1" Padding="0">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="#2A2A2A"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+
+                                <Border.ContextMenu>
+                                    <ContextMenu Background="#2D2D30" BorderBrush="#404040">
+                                        <MenuItem Header="{Binding IsEnabled, Converter={StaticResource EnableDisableTextConverter}}"
+                                                 Command="{Binding ToggleCommand}"
+                                                 Foreground="White"/>
+                                        <Separator Background="#404040"/>
+                                        <MenuItem Header="Open file location"
+                                                 Command="{Binding OpenLocationCommand}"
+                                                 Foreground="White"/>
+                                        <MenuItem Header="Properties"
+                                                 Command="{Binding PropertiesCommand}"
+                                                 Foreground="White"/>
+                                    </ContextMenu>
+                                </Border.ContextMenu>
+
+                                <Grid Margin="0" Height="40">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" MinWidth="200"/>
+                                        <ColumnDefinition Width="*" MinWidth="150"/>
+                                        <ColumnDefinition Width="120"/>
+                                        <ColumnDefinition Width="100"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Grid.Column="0" Text="{Binding Name}" Style="{StaticResource CellTextStyle}"
+                                              FontWeight="SemiBold" Margin="8,0,0,0"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Publisher}" Style="{StaticResource CellTextStyle}"/>
+                                    <TextBlock Grid.Column="2" Style="{StaticResource StatusTextStyle}"/>
+                                    <TextBlock Grid.Column="3" Text="{Binding Location}" Style="{StaticResource CellTextStyle}"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Footer Info -->
+        <Border Grid.Row="3" Background="#2D2D30" CornerRadius="4" Padding="12,8" Margin="0,12,0,0">
+            <TextBlock Style="{StaticResource CellTextStyle}" FontSize="11" Opacity="0.7" TextWrapping="Wrap">
+                💡 Tip: Disabling startup programs can significantly improve boot time. Only disable programs you recognize and don't need immediately at startup.
+            </TextBlock>
+        </Border>
+    </Grid>
+</UserControl>

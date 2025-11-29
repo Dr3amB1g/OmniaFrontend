@@ -1,0 +1,527 @@
+<Page x:Class="OMNIA.Views.PerformanceView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+      Background="Transparent">
+
+    <Page.Resources>
+        <!-- Gauge Arc Style -->
+        <Style x:Key="GaugeArc" TargetType="Border">
+            <Setter Property="CornerRadius" Value="100"/>
+            <Setter Property="BorderThickness" Value="8"/>
+        </Style>
+    </Page.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="0,20,0,40">
+
+            <!-- Header Section -->
+            <Grid Margin="0,0,0,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Performance Center" Style="{StaticResource TitleText}" FontSize="32"/>
+                    <TextBlock Text="{Binding StatusText}" Style="{StaticResource SecondaryText}" Margin="0,8,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="🔄 Analyze Hardware" Style="{StaticResource ModernButton}"
+                            Command="{Binding AnalyzeHardwareCommand}"
+                            IsEnabled="{Binding IsAnalyzingHardware, Converter={StaticResource InverseBoolConverter}}"
+                            Padding="16,10" Margin="0,0,12,0"/>
+                    <Button Content="⚡ Quick Optimize" Style="{StaticResource AccentButton}"
+                            Command="{Binding QuickOptimizeCommand}"
+                            IsEnabled="{Binding IsRunningQuickOptimize, Converter={StaticResource InverseBoolConverter}}"
+                            Padding="20,10"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Performance Score + Hardware Tier Banner -->
+            <Border Style="{StaticResource ElevatedCard}" Margin="0,0,0,24">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#1a1a2e" Offset="0"/>
+                        <GradientStop Color="#16213e" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Performance Score Circle -->
+                    <Grid Grid.Column="0" Width="140" Height="140" Margin="0,0,32,0">
+                        <Ellipse Stroke="#333" StrokeThickness="8" Fill="Transparent"/>
+                        <Ellipse Stroke="{Binding CurrentPerformance.PerformanceScoreColor, Converter={StaticResource HexColorToBrushConverter}}"
+                                 StrokeThickness="8" Fill="Transparent"
+                                 StrokeDashArray="4,1" RenderTransformOrigin="0.5,0.5">
+                            <Ellipse.RenderTransform>
+                                <RotateTransform Angle="-90"/>
+                            </Ellipse.RenderTransform>
+                        </Ellipse>
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock Text="{Binding CurrentPerformance.PerformanceScore}"
+                                       FontSize="48" FontWeight="Bold" HorizontalAlignment="Center"
+                                       Foreground="{Binding CurrentPerformance.PerformanceScoreColor, Converter={StaticResource HexColorToBrushConverter}}"/>
+                            <TextBlock Text="SCORE" FontSize="12" Opacity="0.7" HorizontalAlignment="Center" Foreground="White"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Hardware Info -->
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding CurrentPerformance.PerformanceRating}"
+                                   Style="{StaticResource HeadingText}" FontSize="24"
+                                   Foreground="{Binding CurrentPerformance.PerformanceScoreColor, Converter={StaticResource HexColorToBrushConverter}}"/>
+                        <TextBlock Text="Your system is ready for gaming" Style="{StaticResource BodyText}" Opacity="0.8" Margin="0,4,0,12"/>
+
+                        <Grid Visibility="{Binding HasHardwareProfile, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Style="{StaticResource SmallText}" Opacity="0.6">
+                                    <Run Text="CPU:"/> <Run Text="{Binding HardwareProfile.CpuName, Mode=OneWay}" FontWeight="SemiBold" Foreground="White"/>
+                                </TextBlock>
+                                <TextBlock Style="{StaticResource SmallText}" Opacity="0.6" Margin="0,4,0,0">
+                                    <Run Text="GPU:"/> <Run Text="{Binding HardwareProfile.GpuName, Mode=OneWay}" FontWeight="SemiBold" Foreground="White"/>
+                                </TextBlock>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Style="{StaticResource SmallText}" Opacity="0.6">
+                                    <Run Text="RAM:"/> <Run Text="{Binding HardwareProfile.RamFormatted, Mode=OneWay}" FontWeight="SemiBold" Foreground="White"/>
+                                </TextBlock>
+                                <TextBlock Style="{StaticResource SmallText}" Opacity="0.6" Margin="0,4,0,0">
+                                    <Run Text="VRAM:"/> <Run Text="{Binding HardwareProfile.GpuMemoryFormatted, Mode=OneWay}" FontWeight="SemiBold" Foreground="White"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Hardware Tier Badge -->
+                    <Border Grid.Column="2" CornerRadius="12" Padding="20,12"
+                            Background="{Binding HardwareProfile.TierColor, Converter={StaticResource HexColorToBrushConverter}, FallbackValue=#2196F3}"
+                            VerticalAlignment="Center">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="{Binding HardwareProfile.TierName, FallbackValue='Analyzing...'}"
+                                       FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Foreground="White"/>
+                            <TextBlock Text="HARDWARE TIER" FontSize="10" Opacity="0.8" HorizontalAlignment="Center" Foreground="White"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Real-Time Monitoring Section -->
+            <TextBlock Text="Real-Time Performance" Style="{StaticResource HeadingText}" Margin="0,0,0,16"/>
+
+            <Grid Margin="0,0,0,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- CPU Card -->
+                <Border Grid.Column="0" Style="{StaticResource StatCard}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <Grid>
+                            <TextBlock Text="CPU" Style="{StaticResource BodyText}" FontWeight="SemiBold"/>
+                            <Border Width="12" Height="12" CornerRadius="6" HorizontalAlignment="Right"
+                                    Background="{Binding CurrentPerformance.CpuStatusColor, Converter={StaticResource HexColorToBrushConverter}}"/>
+                        </Grid>
+                        <TextBlock Text="{Binding CurrentPerformance.CpuUsageFormatted}"
+                                   FontSize="36" FontWeight="Bold" Margin="0,8,0,0"
+                                   Foreground="{Binding CurrentPerformance.CpuStatusColor, Converter={StaticResource HexColorToBrushConverter}}"/>
+                        <ProgressBar Value="{Binding CurrentPerformance.CpuUsage}" Maximum="100" Height="6" Margin="0,8,0,0"
+                                     Background="#333" Foreground="{Binding CurrentPerformance.CpuStatusColor, Converter={StaticResource HexColorToBrushConverter}}"/>
+                        <TextBlock Style="{StaticResource SmallText}" Opacity="0.6" Margin="0,8,0,0">
+                            <Run Text="Temp:"/> <Run Text="{Binding CurrentPerformance.CpuTemperatureFormatted, Mode=OneWay}"
+                                                      Foreground="{Binding CurrentPerformance.CpuTempStatusColor, Converter={StaticResource HexColorToBrushConverter}}"/>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <!-- GPU Card -->
+                <Border Grid.Column="1" Style="{StaticResource StatCard}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <Grid>
+                            <TextBlock Text="GPU" Style="{StaticResource BodyText}" FontWeight="SemiBold"/>
+                            <Border Width="12" Height="12" CornerRadius="6" HorizontalAlignment="Right"
+                                    Background="{Binding CurrentPerformance.GpuStatusColor, Converter={StaticResource HexColorToBrushConverter}}"/>
+                        </Grid>
+                        <TextBlock Text="{Binding CurrentPerformance.GpuUsageFormatted}"
+                                   FontSize="36" FontWeight="Bold" Margin="0,8,0,0"
+                                   Foreground="{Binding CurrentPerformance.GpuStatusColor, Converter={StaticResource HexColorToBrushConverter}}"/>
+                        <ProgressBar Value="{Binding CurrentPerformance.GpuUsage}" Maximum="100" Height="6" Margin="0,8,0,0"
+                                     Background="#333" Foreground="{Binding CurrentPerformance.GpuStatusColor, Converter={StaticResource HexColorToBrushConverter}}"/>
+                        <TextBlock Style="{StaticResource SmallText}" Opacity="0.6" Margin="0,8,0,0">
+                            <Run Text="Temp:"/> <Run Text="{Binding CurrentPerformance.GpuTemperatureFormatted, Mode=OneWay}"
+                                                      Foreground="{Binding CurrentPerformance.GpuTempStatusColor, Converter={StaticResource HexColorToBrushConverter}}"/>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <!-- RAM Card -->
+                <Border Grid.Column="2" Style="{StaticResource StatCard}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <Grid>
+                            <TextBlock Text="RAM" Style="{StaticResource BodyText}" FontWeight="SemiBold"/>
+                            <Border Width="12" Height="12" CornerRadius="6" HorizontalAlignment="Right"
+                                    Background="{Binding CurrentPerformance.RamStatusColor, Converter={StaticResource HexColorToBrushConverter}}"/>
+                        </Grid>
+                        <TextBlock Text="{Binding CurrentPerformance.RamUsageFormatted}"
+                                   FontSize="36" FontWeight="Bold" Margin="0,8,0,0"
+                                   Foreground="{Binding CurrentPerformance.RamStatusColor, Converter={StaticResource HexColorToBrushConverter}}"/>
+                        <ProgressBar Value="{Binding CurrentPerformance.RamUsage}" Maximum="100" Height="6" Margin="0,8,0,0"
+                                     Background="#333" Foreground="{Binding CurrentPerformance.RamStatusColor, Converter={StaticResource HexColorToBrushConverter}}"/>
+                        <TextBlock Text="{Binding CurrentPerformance.RamAvailableFormatted}"
+                                   Style="{StaticResource SmallText}" Opacity="0.6" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Network Card -->
+                <Border Grid.Column="3" Style="{StaticResource StatCard}">
+                    <StackPanel>
+                        <Grid>
+                            <TextBlock Text="Network" Style="{StaticResource BodyText}" FontWeight="SemiBold"/>
+                            <Border Width="12" Height="12" CornerRadius="6" HorizontalAlignment="Right"
+                                    Background="{Binding CurrentPerformance.NetworkStatusColor, Converter={StaticResource HexColorToBrushConverter}}"/>
+                        </Grid>
+                        <TextBlock Text="{Binding CurrentPerformance.NetworkLatencyFormatted}"
+                                   FontSize="36" FontWeight="Bold" Margin="0,8,0,0"
+                                   Foreground="{Binding CurrentPerformance.NetworkStatusColor, Converter={StaticResource HexColorToBrushConverter}}"/>
+                        <TextBlock Text="Latency" Style="{StaticResource SmallText}" Opacity="0.6" Margin="0,4,0,0"/>
+                        <TextBlock Style="{StaticResource SmallText}" Opacity="0.6" Margin="0,8,0,0">
+                            <Run Text="↓"/> <Run Text="{Binding CurrentPerformance.DownloadSpeedFormatted, Mode=OneWay}"/>
+                            <Run Text=" ↑"/> <Run Text="{Binding CurrentPerformance.UploadSpeedFormatted, Mode=OneWay}"/>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Bottleneck Warning (if any) -->
+            <Border Visibility="{Binding CurrentPerformance.HasBottleneck, Converter={StaticResource BoolToVisibilityConverter}}"
+                    Background="#F4433622" CornerRadius="12" Padding="16" Margin="0,0,0,24">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="⚠️" FontSize="24" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="Performance Bottleneck Detected" Style="{StaticResource BodyText}" FontWeight="SemiBold" Foreground="#F44336"/>
+                        <TextBlock Text="{Binding CurrentPerformance.Bottleneck}" Style="{StaticResource SmallText}" Opacity="0.8"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Game Optimizer Section -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,24">
+                <StackPanel>
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="🎮 Game Optimizer" Style="{StaticResource HeadingText}"/>
+                            <TextBlock Text="Optimize any game in your library with one click" Style="{StaticResource SecondaryText}" Margin="0,4,0,0"/>
+                        </StackPanel>
+                        <Button Grid.Column="1" Content="🔄 Refresh Games" Style="{StaticResource ModernButton}"
+                                Command="{Binding RefreshGamesCommand}" Padding="12,8"/>
+                    </Grid>
+
+                    <!-- Optimization Profile Cards -->
+                    <TextBlock Text="Choose Your Profile" Style="{StaticResource BodyText}" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                    <ItemsControl ItemsSource="{Binding ProfileCards}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Rows="1"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{StaticResource SecondaryBrush}" CornerRadius="12" Margin="4" Padding="16"
+                                        BorderThickness="2" BorderBrush="{Binding BorderColor, Converter={StaticResource HexColorToBrushConverter}}"
+                                        Cursor="Hand">
+                                    <Border.InputBindings>
+                                        <MouseBinding MouseAction="LeftClick"
+                                                      Command="{Binding DataContext.SelectProfileCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                                      CommandParameter="{Binding Profile}"/>
+                                    </Border.InputBindings>
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                            <TextBlock Text="{Binding Icon}" FontSize="20" Margin="0,0,8,0"/>
+                                            <TextBlock Text="{Binding Name}" Style="{StaticResource BodyText}" FontWeight="SemiBold"
+                                                       Foreground="{Binding Color, Converter={StaticResource HexColorToBrushConverter}}"/>
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding Description}" Style="{StaticResource SmallText}"
+                                                   TextWrapping="Wrap" Opacity="0.7" MinHeight="40"/>
+                                        <Border Background="{StaticResource TertiaryBrush}" CornerRadius="6" Padding="8,4" Margin="0,8,0,0"
+                                                HorizontalAlignment="Left">
+                                            <TextBlock Style="{StaticResource SmallText}">
+                                                <Run Text="{Binding FpsEstimate, Mode=OneWay}" FontWeight="SemiBold"
+                                                     Foreground="{Binding Color, Converter={StaticResource HexColorToBrushConverter}}"/>
+                                                <Run Text=" • " Foreground="#80FFFFFF"/>
+                                                <Run Text="{Binding QualityLevel, Mode=OneWay}" Foreground="#B3FFFFFF"/>
+                                            </TextBlock>
+                                        </Border>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- Game Selection -->
+                    <TextBlock Text="Select a Game to Optimize" Style="{StaticResource BodyText}" FontWeight="SemiBold" Margin="0,20,0,12"/>
+
+                    <!-- Search Box -->
+                    <Border Background="{StaticResource SecondaryBrush}" CornerRadius="8" Padding="12,8" Margin="0,0,0,12">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="🔍" FontSize="16" Margin="0,0,8,0" VerticalAlignment="Center" Opacity="0.5"/>
+                            <TextBox Grid.Column="1" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                     Background="Transparent" BorderThickness="0" Foreground="White"
+                                     VerticalAlignment="Center" FontSize="14"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Games List -->
+                    <Border Background="{StaticResource SecondaryBrush}" CornerRadius="12" MaxHeight="300">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <ItemsControl ItemsSource="{Binding GamesForOptimization}" Margin="8">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{StaticResource TertiaryBrush}" CornerRadius="8" Margin="4" Padding="12"
+                                                BorderThickness="2" Cursor="Hand"
+                                                BorderBrush="{Binding IsSelected, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=#4CAF50}">
+                                            <Border.InputBindings>
+                                                <MouseBinding MouseAction="LeftClick"
+                                                              Command="{Binding DataContext.SelectGameCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                                              CommandParameter="{Binding}"/>
+                                            </Border.InputBindings>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="48"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <!-- Game Icon -->
+                                                <Border Grid.Column="0" Width="40" Height="40" CornerRadius="8"
+                                                        Background="{StaticResource AccentBrush}" Margin="0,0,12,0">
+                                                    <TextBlock Text="🎮" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+
+                                                <!-- Game Info -->
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding GameName}" Style="{StaticResource BodyText}" FontWeight="SemiBold"/>
+                                                    <TextBlock Text="{Binding Platform}" Style="{StaticResource SmallText}" Opacity="0.6"/>
+                                                </StackPanel>
+
+                                                <!-- Optimization Status -->
+                                                <Border Grid.Column="2" CornerRadius="6" Padding="8,4" VerticalAlignment="Center" Margin="0,0,12,0"
+                                                        Background="{Binding StatusColor, Converter={StaticResource HexColorToBrushConverter}}">
+                                                    <TextBlock Text="{Binding OptimizationStatus}" Style="{StaticResource SmallText}" FontWeight="SemiBold"/>
+                                                </Border>
+
+                                                <!-- Optimize Button -->
+                                                <Button Grid.Column="3" Content="Optimize" Style="{StaticResource AccentButton}"
+                                                        Command="{Binding DataContext.SelectGameCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                                        CommandParameter="{Binding}"
+                                                        Padding="12,6" VerticalAlignment="Center"
+                                                        Visibility="{Binding IsOptimized, Converter={StaticResource InverseBoolToVisibilityConverter}}"/>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Border>
+
+                    <!-- Selected Game Actions -->
+                    <Border Visibility="{Binding HasSelectedGame, Converter={StaticResource BoolToVisibilityConverter}}"
+                            Background="{StaticResource AccentBrush}" CornerRadius="12" Padding="16" Margin="0,16,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource BodyText}" FontWeight="SemiBold">
+                                    <Run Text="Ready to optimize:"/>
+                                    <Run Text="{Binding SelectedGame.GameName, Mode=OneWay}"/>
+                                </TextBlock>
+                                <TextBlock Style="{StaticResource SmallText}" Opacity="0.8">
+                                    <Run Text="Profile:"/>
+                                    <Run Text="{Binding SelectedProfile, Mode=OneWay}" FontWeight="SemiBold"/>
+                                    <Run Text="• Est. FPS:"/>
+                                    <Run Text="{Binding SelectedGameSettings.EstimatedFps, Mode=OneWay, FallbackValue=60}" FontWeight="SemiBold"/>
+                                </TextBlock>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                <Button Content="⚡ Optimize Now" Style="{StaticResource ModernButton}"
+                                        Background="White" Foreground="#1a1a2e"
+                                        Command="{Binding OptimizeGameCommand}"
+                                        IsEnabled="{Binding IsOptimizing, Converter={StaticResource InverseBoolConverter}}"
+                                        Padding="16,10" FontWeight="Bold"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <!-- Quick System Optimizations -->
+            <TextBlock Text="⚡ Quick System Optimizations" Style="{StaticResource HeadingText}" Margin="0,0,0,16"/>
+
+            <Grid Margin="0,0,0,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <ItemsControl Grid.Column="0" ItemsSource="{Binding QuickOptimizations}" Margin="0,0,8,0">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Card}" Background="{StaticResource TertiaryBrush}" Margin="0,0,0,8">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Grid.Column="0" Text="{Binding Icon}" FontSize="24" VerticalAlignment="Center" Margin="0,0,12,0"/>
+
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Name}" Style="{StaticResource BodyText}" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding Description}" Style="{StaticResource SmallText}" Opacity="0.7" TextWrapping="Wrap"/>
+                                    </StackPanel>
+
+                                    <ToggleButton Grid.Column="2" IsChecked="{Binding IsEnabled}" Width="50" Height="26"
+                                                  Command="{Binding DataContext.ToggleOptimizationCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                                  CommandParameter="{Binding}"
+                                                  VerticalAlignment="Center">
+                                        <ToggleButton.Style>
+                                            <Style TargetType="ToggleButton">
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="ToggleButton">
+                                                            <Border x:Name="border" CornerRadius="13" Background="#555">
+                                                                <Ellipse x:Name="circle" Width="22" Height="22" Fill="White"
+                                                                         HorizontalAlignment="Left" Margin="2"/>
+                                                            </Border>
+                                                            <ControlTemplate.Triggers>
+                                                                <Trigger Property="IsChecked" Value="True">
+                                                                    <Setter TargetName="border" Property="Background" Value="#4CAF50"/>
+                                                                    <Setter TargetName="circle" Property="HorizontalAlignment" Value="Right"/>
+                                                                </Trigger>
+                                                            </ControlTemplate.Triggers>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </ToggleButton.Style>
+                                    </ToggleButton>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- Recommendations -->
+                <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                    <TextBlock Text="💡 Recommendations" Style="{StaticResource BodyText}" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                    <ItemsControl ItemsSource="{Binding Recommendations}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{StaticResource TertiaryBrush}" CornerRadius="8" Padding="12" Margin="0,0,0,8">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <Border Grid.Column="0" Width="36" Height="36" CornerRadius="18"
+                                                Background="{Binding PriorityColor, Converter={StaticResource HexColorToBrushConverter}}"
+                                                Margin="0,0,12,0">
+                                            <TextBlock Text="{Binding Icon}" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Title}" Style="{StaticResource BodyText}" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding Description}" Style="{StaticResource SmallText}" Opacity="0.7" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{Binding PotentialGainText}" Style="{StaticResource SmallText}"
+                                                       Foreground="#4CAF50" Margin="0,4,0,0"/>
+                                        </StackPanel>
+
+                                        <Button Grid.Column="2" Content="Apply" Style="{StaticResource AccentButton}"
+                                                Command="{Binding DataContext.ApplyRecommendationCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                                CommandParameter="{Binding}"
+                                                Visibility="{Binding IsApplied, Converter={StaticResource InverseBoolToVisibilityConverter}}"
+                                                Padding="12,6" VerticalAlignment="Center"/>
+
+                                        <TextBlock Grid.Column="2" Text="✓ Applied" Style="{StaticResource SmallText}"
+                                                   Foreground="#4CAF50" FontWeight="SemiBold" VerticalAlignment="Center"
+                                                   Visibility="{Binding IsApplied, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Grid>
+
+            <!-- Game Mode Status Banner -->
+            <Border CornerRadius="12" Padding="20" Margin="0,0,0,24">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#4CAF50" Offset="0"/>
+                        <GradientStop Color="#2196F3" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0" Text="🎮" FontSize="32" VerticalAlignment="Center" Margin="0,0,16,0"/>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding CurrentPerformance.GameModeStatusText}"
+                                   Style="{StaticResource HeadingText}" FontSize="18"/>
+                        <TextBlock Text="Windows Game Mode prioritizes your games for the best experience"
+                                   Style="{StaticResource BodyText}" Opacity="0.9"/>
+                    </StackPanel>
+
+                    <TextBlock Grid.Column="2" Text="{Binding CurrentPerformance.CurrentPowerPlan}"
+                               VerticalAlignment="Center" Opacity="0.8">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource BodyText}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding CurrentPerformance.IsHighPerformance}" Value="True">
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

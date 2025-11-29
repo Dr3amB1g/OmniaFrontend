@@ -1,0 +1,226 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- OMNIA Futuristic Logo for Sidebar -->
+    <ControlTemplate x:Key="OmniaLogoTemplate">
+        <Grid Width="240" HorizontalAlignment="Center">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Main Logo Container -->
+            <Grid Grid.Row="0" Height="60">
+                <!-- Energy Lines Container -->
+                <Grid VerticalAlignment="Center" Margin="0,0,0,0">
+                    <!-- Left Energy Line -->
+                    <Rectangle x:Name="LeftEnergyLine"
+                              Width="40" Height="2"
+                              HorizontalAlignment="Left"
+                              Margin="16,0,0,0"
+                              RadiusX="1" RadiusY="1"
+                              Opacity="0.4">
+                        <Rectangle.Fill>
+                            <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                                <GradientStop Color="Transparent" Offset="0"/>
+                                <GradientStop Color="#FF6B35" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Rectangle.Fill>
+                    </Rectangle>
+
+                    <!-- Right Energy Line -->
+                    <Rectangle x:Name="RightEnergyLine"
+                              Width="40" Height="2"
+                              HorizontalAlignment="Right"
+                              Margin="0,0,16,0"
+                              RadiusX="1" RadiusY="1"
+                              Opacity="0.4">
+                        <Rectangle.Fill>
+                            <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                                <GradientStop Color="#9D4EDD" Offset="0"/>
+                                <GradientStop Color="Transparent" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Rectangle.Fill>
+                    </Rectangle>
+                </Grid>
+
+                <!-- Main OMNIA Text -->
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock FontSize="42"
+                              FontWeight="Bold"
+                              FontFamily="Consolas, Courier New, Segoe UI"
+                              HorizontalAlignment="Center"
+                              TextAlignment="Center">
+                        <Run Text="O"/><Run Text=" "/><Run Text="M"/><Run Text=" "/><Run Text="N"/><Run Text=" "/><Run Text="I"/><Run Text=" "/><Run Text="A"/>
+                        <TextBlock.Foreground>
+                            <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                                <GradientStop Color="#FF6B35" Offset="0"/>
+                                <GradientStop Color="#FF3D7F" Offset="0.5"/>
+                                <GradientStop Color="#9D4EDD" Offset="1"/>
+                            </LinearGradientBrush>
+                        </TextBlock.Foreground>
+                    </TextBlock>
+
+                    <!-- Tech Underline -->
+                    <Border Height="2"
+                           Background="{StaticResource OmniaLogoGradient}"
+                           CornerRadius="1"
+                           Margin="12,4,12,0"
+                           Opacity="0.5"
+                           HorizontalAlignment="Center">
+                        <Border.RenderTransform>
+                            <ScaleTransform x:Name="UnderlineScale" ScaleX="0" ScaleY="1"/>
+                        </Border.RenderTransform>
+                    </Border>
+                </StackPanel>
+
+                <!-- Subtle Particles -->
+                <Canvas>
+                    <Ellipse x:Name="Particle1" Width="3" Height="3"
+                            Canvas.Left="60" Canvas.Top="15"
+                            Fill="#FF6B35" Opacity="0">
+                        <Ellipse.RenderTransform>
+                            <TranslateTransform Y="0"/>
+                        </Ellipse.RenderTransform>
+                    </Ellipse>
+
+                    <Ellipse x:Name="Particle2" Width="2" Height="2"
+                            Canvas.Left="120" Canvas.Top="18"
+                            Fill="#FF3D7F" Opacity="0">
+                        <Ellipse.RenderTransform>
+                            <TranslateTransform Y="0"/>
+                        </Ellipse.RenderTransform>
+                    </Ellipse>
+
+                    <Ellipse x:Name="Particle3" Width="3" Height="3"
+                            Canvas.Left="180" Canvas.Top="12"
+                            Fill="#9D4EDD" Opacity="0">
+                        <Ellipse.RenderTransform>
+                            <TranslateTransform Y="0"/>
+                        </Ellipse.RenderTransform>
+                    </Ellipse>
+                </Canvas>
+            </Grid>
+
+            <!-- Tagline with Background -->
+            <Border Grid.Row="1"
+                   Background="#0F0F0F"
+                   CornerRadius="4"
+                   Padding="8,4"
+                   Margin="32,8,32,0"
+                   BorderBrush="#2A2A2A"
+                   BorderThickness="1"
+                   HorizontalAlignment="Center">
+                <TextBlock FontSize="9"
+                          FontWeight="Medium"
+                          FontFamily="Consolas, Courier New"
+                          Foreground="#A0A0A0"
+                          HorizontalAlignment="Center"
+                          TextAlignment="Center">
+                    <Run Text="G A M I N G"/><LineBreak/><Run Text="C O M M A N D   C E N T E R"/>
+                </TextBlock>
+            </Border>
+
+            <!-- Trigger Animations on Load -->
+            <Grid.Triggers>
+                <EventTrigger RoutedEvent="Loaded">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <!-- Energy Lines Smooth Pulse -->
+                            <DoubleAnimation Storyboard.TargetName="LeftEnergyLine"
+                                           Storyboard.TargetProperty="Opacity"
+                                           From="0.2" To="0.6" Duration="0:0:2.5"
+                                           AutoReverse="True" RepeatBehavior="Forever">
+                                <DoubleAnimation.EasingFunction>
+                                    <SineEase EasingMode="EaseInOut"/>
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+
+                            <DoubleAnimation Storyboard.TargetName="RightEnergyLine"
+                                           Storyboard.TargetProperty="Opacity"
+                                           From="0.2" To="0.6" Duration="0:0:2.5"
+                                           AutoReverse="True" RepeatBehavior="Forever"
+                                           BeginTime="0:0:0.5">
+                                <DoubleAnimation.EasingFunction>
+                                    <SineEase EasingMode="EaseInOut"/>
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+
+                            <!-- Underline Expand (Startup Only) -->
+                            <DoubleAnimation Storyboard.TargetName="UnderlineScale"
+                                           Storyboard.TargetProperty="ScaleX"
+                                           From="0" To="1" Duration="0:0:1"
+                                           BeginTime="0:0:0.2">
+                                <DoubleAnimation.EasingFunction>
+                                    <CubicEase EasingMode="EaseOut"/>
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+
+                            <!-- Subtle Particle Animations -->
+                            <DoubleAnimation Storyboard.TargetName="Particle1"
+                                           Storyboard.TargetProperty="Opacity"
+                                           From="0" To="0.5" Duration="0:0:1.5"
+                                           AutoReverse="True" RepeatBehavior="Forever"
+                                           BeginTime="0:0:0.7">
+                                <DoubleAnimation.EasingFunction>
+                                    <SineEase EasingMode="EaseInOut"/>
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+
+                            <DoubleAnimation Storyboard.TargetName="Particle1"
+                                           Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                           From="0" To="-8" Duration="0:0:3"
+                                           AutoReverse="True" RepeatBehavior="Forever"
+                                           BeginTime="0:0:0.7">
+                                <DoubleAnimation.EasingFunction>
+                                    <SineEase EasingMode="EaseInOut"/>
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+
+                            <DoubleAnimation Storyboard.TargetName="Particle2"
+                                           Storyboard.TargetProperty="Opacity"
+                                           From="0" To="0.4" Duration="0:0:1.8"
+                                           AutoReverse="True" RepeatBehavior="Forever"
+                                           BeginTime="0:0:1">
+                                <DoubleAnimation.EasingFunction>
+                                    <SineEase EasingMode="EaseInOut"/>
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+
+                            <DoubleAnimation Storyboard.TargetName="Particle2"
+                                           Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                           From="0" To="-6" Duration="0:0:3.5"
+                                           AutoReverse="True" RepeatBehavior="Forever"
+                                           BeginTime="0:0:1">
+                                <DoubleAnimation.EasingFunction>
+                                    <SineEase EasingMode="EaseInOut"/>
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+
+                            <DoubleAnimation Storyboard.TargetName="Particle3"
+                                           Storyboard.TargetProperty="Opacity"
+                                           From="0" To="0.5" Duration="0:0:1.6"
+                                           AutoReverse="True" RepeatBehavior="Forever"
+                                           BeginTime="0:0:1.3">
+                                <DoubleAnimation.EasingFunction>
+                                    <SineEase EasingMode="EaseInOut"/>
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+
+                            <DoubleAnimation Storyboard.TargetName="Particle3"
+                                           Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                           From="0" To="-10" Duration="0:0:3.2"
+                                           AutoReverse="True" RepeatBehavior="Forever"
+                                           BeginTime="0:0:1.3">
+                                <DoubleAnimation.EasingFunction>
+                                    <SineEase EasingMode="EaseInOut"/>
+                                </DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Grid.Triggers>
+        </Grid>
+    </ControlTemplate>
+
+</ResourceDictionary>

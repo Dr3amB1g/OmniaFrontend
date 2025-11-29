@@ -1,0 +1,1104 @@
+<Page x:Class="OMNIA.Views.DashboardView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="clr-namespace:OMNIA.Utils"
+      Background="Transparent">
+
+    <Page.Resources>
+        <local:BoolToStatusConverter x:Key="BoolToStatusConverter"/>
+        <local:BoolToStatusColorConverter x:Key="BoolToStatusColorConverter"/>
+        <local:NullToVisibilityConverter x:Key="NullToVisibilityConverter"/>
+        <local:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+        <local:HexColorToBrushConverter x:Key="HexColorToBrushConverter"/>
+
+        <!-- ================================================================ -->
+        <!-- ULTRA-PREMIUM COLOR SYSTEM - Billion Dollar Company Quality     -->
+        <!-- ================================================================ -->
+
+        <!-- Deep Space Background Palette -->
+        <Color x:Key="DeepBackground">#080A0E</Color>
+        <Color x:Key="CardSurface">#0F1318</Color>
+        <Color x:Key="CardSurfaceHover">#161B22</Color>
+        <Color x:Key="GlassBorder">#1E252E</Color>
+        <Color x:Key="GlassBorderHover">#2D3640</Color>
+        <Color x:Key="SubtleGlow">#8B5CF620</Color>
+
+        <!-- Text Hierarchy -->
+        <Color x:Key="TextPrimary">#F0F6FC</Color>
+        <Color x:Key="TextSecondary">#8B949E</Color>
+        <Color x:Key="TextMuted">#484F58</Color>
+
+        <!-- Accent Colors -->
+        <Color x:Key="AccentPurple">#8B5CF6</Color>
+        <Color x:Key="AccentViolet">#A78BFA</Color>
+        <Color x:Key="AccentPink">#EC4899</Color>
+        <Color x:Key="AccentOrange">#F97316</Color>
+        <Color x:Key="AccentGold">#FBBF24</Color>
+        <Color x:Key="AccentCyan">#22D3EE</Color>
+        <Color x:Key="AccentGreen">#22C55E</Color>
+        <Color x:Key="AccentRed">#EF4444</Color>
+        <Color x:Key="AccentBlue">#3B82F6</Color>
+
+        <!-- Brushes -->
+        <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimary}"/>
+        <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondary}"/>
+        <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMuted}"/>
+        <SolidColorBrush x:Key="AccentPurpleBrush" Color="{StaticResource AccentPurple}"/>
+
+        <!-- ================================================================ -->
+        <!-- GLASSMORPHISM CARD STYLE - Frosted Glass Effect                 -->
+        <!-- ================================================================ -->
+        <Style x:Key="GlassCard" TargetType="Border">
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#25FFFFFF" Offset="0"/>
+                        <GradientStop Color="#08FFFFFF" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#12FFFFFF" Offset="0"/>
+                        <GradientStop Color="#08FFFFFF" Offset="0.5"/>
+                        <GradientStop Color="#04FFFFFF" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#000000" BlurRadius="20" ShadowDepth="0" Opacity="0.3"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ================================================================ -->
+        <!-- PREMIUM TILE STYLE (80x92px) - Larger for better visibility    -->
+        <!-- ================================================================ -->
+        <Style x:Key="UltraCompactTile" TargetType="Button">
+            <Setter Property="Width" Value="80"/>
+            <Setter Property="Height" Value="92"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="TileContainer"
+                                Background="#0A0D12"
+                                CornerRadius="10"
+                                BorderThickness="1"
+                                BorderBrush="#1A1F28"
+                                RenderTransformOrigin="0.5,0.5"
+                                SnapsToDevicePixels="True">
+                            <Border.RenderTransform>
+                                <ScaleTransform x:Name="TileScale" ScaleX="1" ScaleY="1"/>
+                            </Border.RenderTransform>
+                            <Grid>
+                                <!-- Subtle gradient overlay -->
+                                <Border x:Name="GlowOverlay" CornerRadius="10" Opacity="0">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Color="#15FFFFFF" Offset="0"/>
+                                            <GradientStop Color="#00FFFFFF" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                </Border>
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="TileContainer" Property="Background" Value="#12161D"/>
+                                <Setter TargetName="TileContainer" Property="BorderBrush" Value="#8B5CF650"/>
+                                <Setter TargetName="GlowOverlay" Property="Opacity" Value="1"/>
+                            </Trigger>
+                            <EventTrigger RoutedEvent="MouseEnter">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="TileScale"
+                                                        Storyboard.TargetProperty="ScaleX"
+                                                        To="1.03" Duration="0:0:0.15">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut"/>
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="TileScale"
+                                                        Storyboard.TargetProperty="ScaleY"
+                                                        To="1.03" Duration="0:0:0.15">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut"/>
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                            <EventTrigger RoutedEvent="MouseLeave">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="TileScale"
+                                                        Storyboard.TargetProperty="ScaleX"
+                                                        To="1" Duration="0:0:0.15">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut"/>
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="TileScale"
+                                                        Storyboard.TargetProperty="ScaleY"
+                                                        To="1" Duration="0:0:0.15">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut"/>
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="TileContainer" Property="Background" Value="#0D1117"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ================================================================ -->
+        <!-- SHOW ALL TOGGLE BUTTON - Ultra Premium                          -->
+        <!-- ================================================================ -->
+        <Style x:Key="PremiumToggle" TargetType="ToggleButton">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="#1E252E"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="#6E7681"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="ToggleBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock x:Name="ToggleText" Text="All" FontSize="10"
+                                          Foreground="{TemplateBinding Foreground}"
+                                          VerticalAlignment="Center" FontWeight="Medium"/>
+                                <Border x:Name="ToggleTrack" Width="24" Height="12" CornerRadius="6"
+                                       Background="#1A1F28" Margin="6,0,0,0" VerticalAlignment="Center">
+                                    <Ellipse x:Name="ToggleDot" Width="8" Height="8"
+                                            Fill="#484F58" HorizontalAlignment="Left" Margin="2,0,0,0"/>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="ToggleBorder" Property="BorderBrush" Value="#8B5CF650"/>
+                                <Setter TargetName="ToggleTrack" Property="Background" Value="#8B5CF6"/>
+                                <Setter TargetName="ToggleDot" Property="Fill" Value="White"/>
+                                <Setter TargetName="ToggleDot" Property="HorizontalAlignment" Value="Right"/>
+                                <Setter TargetName="ToggleDot" Property="Margin" Value="0,0,2,0"/>
+                                <Setter TargetName="ToggleText" Property="Foreground" Value="#A78BFA"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ToggleBorder" Property="Background" Value="#0D1117"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ================================================================ -->
+        <!-- PLAY AGAIN BUTTON - Premium Hover Effect                        -->
+        <!-- ================================================================ -->
+        <Style x:Key="PlayAgainButton" TargetType="Button">
+            <Setter Property="Background" Value="#E0000000"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="PlayBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                Padding="12,6"
+                                RenderTransformOrigin="0.5,0.5">
+                            <Border.RenderTransform>
+                                <ScaleTransform x:Name="PlayScale" ScaleX="1" ScaleY="1"/>
+                            </Border.RenderTransform>
+                            <Border.Effect>
+                                <DropShadowEffect x:Name="PlayGlow" Color="#8B5CF6" BlurRadius="0" ShadowDepth="0" Opacity="0"/>
+                            </Border.Effect>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="PlayBorder" Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                            <GradientStop Color="#8B5CF6" Offset="0"/>
+                                            <GradientStop Color="#A78BFA" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <EventTrigger RoutedEvent="MouseEnter">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PlayGlow"
+                                                        Storyboard.TargetProperty="BlurRadius"
+                                                        To="15" Duration="0:0:0.2"/>
+                                        <DoubleAnimation Storyboard.TargetName="PlayGlow"
+                                                        Storyboard.TargetProperty="Opacity"
+                                                        To="0.6" Duration="0:0:0.2"/>
+                                        <DoubleAnimation Storyboard.TargetName="PlayScale"
+                                                        Storyboard.TargetProperty="ScaleX"
+                                                        To="1.02" Duration="0:0:0.15"/>
+                                        <DoubleAnimation Storyboard.TargetName="PlayScale"
+                                                        Storyboard.TargetProperty="ScaleY"
+                                                        To="1.02" Duration="0:0:0.15"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                            <EventTrigger RoutedEvent="MouseLeave">
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PlayGlow"
+                                                        Storyboard.TargetProperty="BlurRadius"
+                                                        To="0" Duration="0:0:0.2"/>
+                                        <DoubleAnimation Storyboard.TargetName="PlayGlow"
+                                                        Storyboard.TargetProperty="Opacity"
+                                                        To="0" Duration="0:0:0.2"/>
+                                        <DoubleAnimation Storyboard.TargetName="PlayScale"
+                                                        Storyboard.TargetProperty="ScaleX"
+                                                        To="1" Duration="0:0:0.15"/>
+                                        <DoubleAnimation Storyboard.TargetName="PlayScale"
+                                                        Storyboard.TargetProperty="ScaleY"
+                                                        To="1" Duration="0:0:0.15"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ================================================================ -->
+        <!-- EDIT BUTTON - Subtle Professional Style                         -->
+        <!-- ================================================================ -->
+        <Style x:Key="EditButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="#1E252E"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="#6E7681"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="EditBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Edit" FontSize="10" Foreground="{TemplateBinding Foreground}" FontWeight="Medium"/>
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="EditBorder" Property="Background" Value="#0D1117"/>
+                                <Setter TargetName="EditBorder" Property="BorderBrush" Value="#F9731650"/>
+                                <Setter Property="Foreground" Value="#F97316"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Page.Resources>
+
+    <!-- ================================================================ -->
+    <!-- MAIN LAYOUT - Fits on ONE Screen (~800px height)                -->
+    <!-- ================================================================ -->
+    <Grid Margin="24,16,24,16">
+        <Grid.RowDefinitions>
+            <!-- Recently Played Hero Section -->
+            <RowDefinition Height="Auto"/>
+            <!-- Main Content Grid -->
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ==================== RECENTLY PLAYED (Hero Section) ==================== -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <!-- Section Header with Accent Dot -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                <Ellipse Width="6" Height="6" Margin="0,0,10,0" VerticalAlignment="Center">
+                    <Ellipse.Fill>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#FBBF24" Offset="0"/>
+                            <GradientStop Color="#F97316" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Ellipse.Fill>
+                </Ellipse>
+                <TextBlock Text="RECENTLY PLAYED" FontSize="11" FontWeight="SemiBold"
+                          Foreground="#6E7681" VerticalAlignment="Center"
+                          FontFamily="Segoe UI Variable"/>
+            </StackPanel>
+
+            <!-- Recently Played Cards -->
+            <ItemsControl ItemsSource="{Binding RecentlyPlayedGames}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Rows="1" Columns="3"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,0,12,0" Height="160" CornerRadius="12" ClipToBounds="True" Cursor="Hand"
+                                RenderTransformOrigin="0.5,0.5">
+                            <Border.RenderTransform>
+                                <ScaleTransform x:Name="CardScale" ScaleX="1" ScaleY="1"/>
+                            </Border.RenderTransform>
+                            <Border.Effect>
+                                <DropShadowEffect x:Name="CardGlow" Color="#8B5CF6" BlurRadius="0" ShadowDepth="0" Opacity="0"/>
+                            </Border.Effect>
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Style.Triggers>
+                                        <EventTrigger RoutedEvent="MouseEnter">
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimation Storyboard.TargetProperty="Effect.BlurRadius"
+                                                                    To="25" Duration="0:0:0.25"/>
+                                                    <DoubleAnimation Storyboard.TargetProperty="Effect.Opacity"
+                                                                    To="0.4" Duration="0:0:0.25"/>
+                                                    <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
+                                                                    To="1.015" Duration="0:0:0.2">
+                                                        <DoubleAnimation.EasingFunction>
+                                                            <CubicEase EasingMode="EaseOut"/>
+                                                        </DoubleAnimation.EasingFunction>
+                                                    </DoubleAnimation>
+                                                    <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"
+                                                                    To="1.015" Duration="0:0:0.2">
+                                                        <DoubleAnimation.EasingFunction>
+                                                            <CubicEase EasingMode="EaseOut"/>
+                                                        </DoubleAnimation.EasingFunction>
+                                                    </DoubleAnimation>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                        <EventTrigger RoutedEvent="MouseLeave">
+                                            <BeginStoryboard>
+                                                <Storyboard>
+                                                    <DoubleAnimation Storyboard.TargetProperty="Effect.BlurRadius"
+                                                                    To="0" Duration="0:0:0.25"/>
+                                                    <DoubleAnimation Storyboard.TargetProperty="Effect.Opacity"
+                                                                    To="0" Duration="0:0:0.25"/>
+                                                    <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX"
+                                                                    To="1" Duration="0:0:0.2"/>
+                                                    <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY"
+                                                                    To="1" Duration="0:0:0.2"/>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <Grid>
+                                <!-- Gradient Background -->
+                                <Border CornerRadius="12">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#EC4899" Offset="0"/>
+                                            <GradientStop Color="#8B5CF6" Offset="0.5"/>
+                                            <GradientStop Color="#6366F1" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                </Border>
+
+                                <!-- Cover Image -->
+                                <Image Source="{Binding CoverImage}" Stretch="UniformToFill" Opacity="0.95"/>
+
+                                <!-- Fallback Icon -->
+                                <Border Visibility="{Binding CoverImage, Converter={StaticResource NullToVisibilityConverter}}">
+                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <TextBlock Text="&#xE7FC;" FontFamily="Segoe MDL2 Assets" FontSize="40"
+                                                  Foreground="White" HorizontalAlignment="Center" Opacity="0.9"/>
+                                        <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" Foreground="White"
+                                                  HorizontalAlignment="Center" Margin="0,8,0,0" TextWrapping="Wrap"
+                                                  TextAlignment="Center" MaxWidth="150"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Top Overlay with Play Button -->
+                                <StackPanel VerticalAlignment="Top" HorizontalAlignment="Right" Margin="10">
+                                    <Button Style="{StaticResource PlayAgainButton}"
+                                            Command="{Binding DataContext.LaunchGameCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                            CommandParameter="{Binding}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE768;" FontFamily="Segoe MDL2 Assets" Foreground="White"
+                                                      FontSize="10" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                            <TextBlock Text="Play Again?" Foreground="White" FontSize="11" FontWeight="SemiBold"
+                                                      FontFamily="Segoe UI Variable"/>
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+
+                                <!-- Bottom Overlay with Game Info -->
+                                <Border VerticalAlignment="Bottom" CornerRadius="0,0,12,12">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Color="#00000000" Offset="0"/>
+                                            <GradientStop Color="#B0000000" Offset="0.3"/>
+                                            <GradientStop Color="#E5000000" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <StackPanel Margin="14,24,14,12">
+                                        <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" Foreground="White"
+                                                  TextTrimming="CharacterEllipsis" FontFamily="Segoe UI Variable"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                            <Border Background="#25FFFFFF" CornerRadius="4" Padding="6,2" Margin="0,0,8,0">
+                                                <TextBlock Text="{Binding LauncherName}" FontSize="9" Foreground="#D0D0D0"
+                                                          FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                                            </Border>
+                                            <TextBlock Text="{Binding LastPlayedText}" FontSize="10" Foreground="#F97316"
+                                                      VerticalAlignment="Center" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+
+        <!-- ==================== MAIN CONTENT GRID ==================== -->
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ==================== ROW 1: Gaming Platforms + Communication ==================== -->
+
+            <!-- Gaming Platforms Section (Glass Card) -->
+            <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource GlassCard}" Margin="0,0,8,8" Padding="14,12">
+                <StackPanel>
+                    <!-- Section Header -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Ellipse Width="6" Height="6" Margin="0,0,8,0" VerticalAlignment="Center">
+                            <Ellipse.Fill>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#8B5CF6" Offset="0"/>
+                                    <GradientStop Color="#A78BFA" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Ellipse.Fill>
+                        </Ellipse>
+                        <TextBlock Text="GAMING PLATFORMS" FontSize="10" FontWeight="SemiBold"
+                                  Foreground="#6E7681" VerticalAlignment="Center" FontFamily="Segoe UI Variable"/>
+                        <ToggleButton Style="{StaticResource PremiumToggle}"
+                                     IsChecked="{Binding ShowAllPlatforms, Mode=TwoWay}" Margin="12,0,0,0"/>
+                    </StackPanel>
+
+                    <!-- Platform Tiles in Horizontal Row -->
+                    <WrapPanel Orientation="Horizontal">
+                        <!-- Steam -->
+                        <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchSteamCommand}"
+                                Opacity="{Binding IsSteamInstalled, Converter={x:Static local:InstalledToOpacityConverter.Instance}}">
+                            <Button.Visibility>
+                                <MultiBinding Converter="{x:Static local:AppVisibilityConverter.Instance}">
+                                    <Binding Path="IsSteamInstalled"/>
+                                    <Binding Path="ShowAllPlatforms"/>
+                                </MultiBinding>
+                            </Button.Visibility>
+                            <StackPanel HorizontalAlignment="Center">
+                                <Image Source="/Assets/Logos/steam.png" Width="36" Height="36" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <TextBlock Text="Steam" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                          Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                            </StackPanel>
+                        </Button>
+                        <!-- Epic -->
+                        <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchEpicCommand}"
+                                Opacity="{Binding IsEpicInstalled, Converter={x:Static local:InstalledToOpacityConverter.Instance}}">
+                            <Button.Visibility>
+                                <MultiBinding Converter="{x:Static local:AppVisibilityConverter.Instance}">
+                                    <Binding Path="IsEpicInstalled"/>
+                                    <Binding Path="ShowAllPlatforms"/>
+                                </MultiBinding>
+                            </Button.Visibility>
+                            <StackPanel HorizontalAlignment="Center">
+                                <Image Source="/Assets/Logos/epic.png" Width="36" Height="36" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <TextBlock Text="Epic" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                          Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                            </StackPanel>
+                        </Button>
+                        <!-- GOG -->
+                        <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchGOGCommand}"
+                                Opacity="{Binding IsGogInstalled, Converter={x:Static local:InstalledToOpacityConverter.Instance}}">
+                            <Button.Visibility>
+                                <MultiBinding Converter="{x:Static local:AppVisibilityConverter.Instance}">
+                                    <Binding Path="IsGogInstalled"/>
+                                    <Binding Path="ShowAllPlatforms"/>
+                                </MultiBinding>
+                            </Button.Visibility>
+                            <StackPanel HorizontalAlignment="Center">
+                                <Image Source="/Assets/Logos/gog.png" Width="36" Height="36" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <TextBlock Text="GOG" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                          Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                            </StackPanel>
+                        </Button>
+                        <!-- Xbox -->
+                        <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchXboxCommand}"
+                                Opacity="{Binding IsXboxInstalled, Converter={x:Static local:InstalledToOpacityConverter.Instance}}">
+                            <Button.Visibility>
+                                <MultiBinding Converter="{x:Static local:AppVisibilityConverter.Instance}">
+                                    <Binding Path="IsXboxInstalled"/>
+                                    <Binding Path="ShowAllPlatforms"/>
+                                </MultiBinding>
+                            </Button.Visibility>
+                            <StackPanel HorizontalAlignment="Center">
+                                <Image Source="/Assets/Logos/xbox.png" Width="36" Height="36" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <TextBlock Text="Xbox" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                          Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                            </StackPanel>
+                        </Button>
+                        <!-- EA App -->
+                        <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchOriginCommand}"
+                                Opacity="{Binding IsOriginInstalled, Converter={x:Static local:InstalledToOpacityConverter.Instance}}">
+                            <Button.Visibility>
+                                <MultiBinding Converter="{x:Static local:AppVisibilityConverter.Instance}">
+                                    <Binding Path="IsOriginInstalled"/>
+                                    <Binding Path="ShowAllPlatforms"/>
+                                </MultiBinding>
+                            </Button.Visibility>
+                            <StackPanel HorizontalAlignment="Center">
+                                <Image Source="/Assets/Logos/origin.png" Width="36" Height="36" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <TextBlock Text="EA" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                          Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                            </StackPanel>
+                        </Button>
+                        <!-- Ubisoft -->
+                        <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchUbisoftCommand}"
+                                Opacity="{Binding IsUbisoftInstalled, Converter={x:Static local:InstalledToOpacityConverter.Instance}}">
+                            <Button.Visibility>
+                                <MultiBinding Converter="{x:Static local:AppVisibilityConverter.Instance}">
+                                    <Binding Path="IsUbisoftInstalled"/>
+                                    <Binding Path="ShowAllPlatforms"/>
+                                </MultiBinding>
+                            </Button.Visibility>
+                            <StackPanel HorizontalAlignment="Center">
+                                <Image Source="/Assets/Logos/ubisoft.png" Width="36" Height="36" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <TextBlock Text="Ubisoft" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                          Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                            </StackPanel>
+                        </Button>
+                        <!-- Battle.net -->
+                        <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchBattleNetCommand}"
+                                Opacity="{Binding IsBattleNetInstalled, Converter={x:Static local:InstalledToOpacityConverter.Instance}}">
+                            <Button.Visibility>
+                                <MultiBinding Converter="{x:Static local:AppVisibilityConverter.Instance}">
+                                    <Binding Path="IsBattleNetInstalled"/>
+                                    <Binding Path="ShowAllPlatforms"/>
+                                </MultiBinding>
+                            </Button.Visibility>
+                            <StackPanel HorizontalAlignment="Center">
+                                <Image Source="/Assets/Logos/battlenet.png" Width="36" Height="36" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <TextBlock Text="Battle.net" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                          Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                            </StackPanel>
+                        </Button>
+                        <!-- Rockstar -->
+                        <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchRockstarCommand}"
+                                Opacity="{Binding IsRockstarInstalled, Converter={x:Static local:InstalledToOpacityConverter.Instance}}">
+                            <Button.Visibility>
+                                <MultiBinding Converter="{x:Static local:AppVisibilityConverter.Instance}">
+                                    <Binding Path="IsRockstarInstalled"/>
+                                    <Binding Path="ShowAllPlatforms"/>
+                                </MultiBinding>
+                            </Button.Visibility>
+                            <StackPanel HorizontalAlignment="Center">
+                                <Image Source="/Assets/Logos/rockstar.png" Width="36" Height="36" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <TextBlock Text="Rockstar" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                          Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                            </StackPanel>
+                        </Button>
+                        <!-- Amazon Games -->
+                        <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchAmazonGamesCommand}"
+                                Opacity="{Binding IsAmazonGamesInstalled, Converter={x:Static local:InstalledToOpacityConverter.Instance}}">
+                            <Button.Visibility>
+                                <MultiBinding Converter="{x:Static local:AppVisibilityConverter.Instance}">
+                                    <Binding Path="IsAmazonGamesInstalled"/>
+                                    <Binding Path="ShowAllPlatforms"/>
+                                </MultiBinding>
+                            </Button.Visibility>
+                            <StackPanel HorizontalAlignment="Center">
+                                <Image Source="/Assets/Logos/amazon.png" Width="36" Height="36" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <TextBlock Text="Amazon" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                          Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                            </StackPanel>
+                        </Button>
+                        <!-- itch.io -->
+                        <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchItchCommand}"
+                                Opacity="{Binding IsItchInstalled, Converter={x:Static local:InstalledToOpacityConverter.Instance}}">
+                            <Button.Visibility>
+                                <MultiBinding Converter="{x:Static local:AppVisibilityConverter.Instance}">
+                                    <Binding Path="IsItchInstalled"/>
+                                    <Binding Path="ShowAllPlatforms"/>
+                                </MultiBinding>
+                            </Button.Visibility>
+                            <StackPanel HorizontalAlignment="Center">
+                                <Image Source="/Assets/Logos/itch.png" Width="36" Height="36" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <TextBlock Text="itch.io" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                          Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                            </StackPanel>
+                        </Button>
+                        <!-- Riot Client -->
+                        <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchRiotClientCommand}"
+                                Opacity="{Binding IsRiotClientInstalled, Converter={x:Static local:InstalledToOpacityConverter.Instance}}">
+                            <Button.Visibility>
+                                <MultiBinding Converter="{x:Static local:AppVisibilityConverter.Instance}">
+                                    <Binding Path="IsRiotClientInstalled"/>
+                                    <Binding Path="ShowAllPlatforms"/>
+                                </MultiBinding>
+                            </Button.Visibility>
+                            <StackPanel HorizontalAlignment="Center">
+                                <Image Source="/Assets/Logos/riot.png" Width="36" Height="36" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <TextBlock Text="Riot" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                          Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                            </StackPanel>
+                        </Button>
+                        <!-- Paradox -->
+                        <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchParadoxCommand}"
+                                Opacity="{Binding IsParadoxInstalled, Converter={x:Static local:InstalledToOpacityConverter.Instance}}">
+                            <Button.Visibility>
+                                <MultiBinding Converter="{x:Static local:AppVisibilityConverter.Instance}">
+                                    <Binding Path="IsParadoxInstalled"/>
+                                    <Binding Path="ShowAllPlatforms"/>
+                                </MultiBinding>
+                            </Button.Visibility>
+                            <StackPanel HorizontalAlignment="Center">
+                                <Image Source="/Assets/Logos/paradox.png" Width="36" Height="36" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <TextBlock Text="Paradox" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                          Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                            </StackPanel>
+                        </Button>
+                        <!-- Humble -->
+                        <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchHumbleCommand}"
+                                Opacity="{Binding IsHumbleInstalled, Converter={x:Static local:InstalledToOpacityConverter.Instance}}">
+                            <Button.Visibility>
+                                <MultiBinding Converter="{x:Static local:AppVisibilityConverter.Instance}">
+                                    <Binding Path="IsHumbleInstalled"/>
+                                    <Binding Path="ShowAllPlatforms"/>
+                                </MultiBinding>
+                            </Button.Visibility>
+                            <StackPanel HorizontalAlignment="Center">
+                                <Image Source="/Assets/Logos/humble.png" Width="36" Height="36" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <TextBlock Text="Humble" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                          Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                            </StackPanel>
+                        </Button>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Communication Section (Glass Card) -->
+            <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource GlassCard}" Margin="0,0,0,8" Padding="14,12" MinWidth="280">
+                <StackPanel>
+                    <!-- Section Header -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Ellipse Width="6" Height="6" Margin="0,0,8,0" VerticalAlignment="Center">
+                            <Ellipse.Fill>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#5865F2" Offset="0"/>
+                                    <GradientStop Color="#7289DA" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Ellipse.Fill>
+                        </Ellipse>
+                        <TextBlock Text="COMMUNICATION" FontSize="10" FontWeight="SemiBold"
+                                  Foreground="#6E7681" VerticalAlignment="Center" FontFamily="Segoe UI Variable"/>
+                        <ToggleButton Style="{StaticResource PremiumToggle}"
+                                     IsChecked="{Binding ShowAllCommunication, Mode=TwoWay}" Margin="12,0,0,0"/>
+                    </StackPanel>
+
+                    <!-- Communication Tiles -->
+                    <WrapPanel Orientation="Horizontal">
+                        <!-- Discord -->
+                        <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchDiscordCommand}"
+                                Opacity="{Binding IsDiscordInstalled, Converter={x:Static local:InstalledToOpacityConverter.Instance}}">
+                            <Button.Visibility>
+                                <MultiBinding Converter="{x:Static local:AppVisibilityConverter.Instance}">
+                                    <Binding Path="IsDiscordInstalled"/>
+                                    <Binding Path="ShowAllCommunication"/>
+                                </MultiBinding>
+                            </Button.Visibility>
+                            <StackPanel HorizontalAlignment="Center">
+                                <Image Source="/Assets/Logos/discord.png" Width="36" Height="36" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <TextBlock Text="Discord" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                          Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                            </StackPanel>
+                        </Button>
+                        <!-- TeamSpeak -->
+                        <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchTeamSpeakCommand}"
+                                Opacity="{Binding IsTeamSpeakInstalled, Converter={x:Static local:InstalledToOpacityConverter.Instance}}">
+                            <Button.Visibility>
+                                <MultiBinding Converter="{x:Static local:AppVisibilityConverter.Instance}">
+                                    <Binding Path="IsTeamSpeakInstalled"/>
+                                    <Binding Path="ShowAllCommunication"/>
+                                </MultiBinding>
+                            </Button.Visibility>
+                            <StackPanel HorizontalAlignment="Center">
+                                <Border Background="#2580C3" CornerRadius="8" Width="36" Height="36">
+                                    <TextBlock Text="&#xE720;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                              Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="TeamSpeak" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                          Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                            </StackPanel>
+                        </Button>
+                        <!-- Guilded -->
+                        <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchGuildedCommand}"
+                                Opacity="{Binding IsGuildedInstalled, Converter={x:Static local:InstalledToOpacityConverter.Instance}}">
+                            <Button.Visibility>
+                                <MultiBinding Converter="{x:Static local:AppVisibilityConverter.Instance}">
+                                    <Binding Path="IsGuildedInstalled"/>
+                                    <Binding Path="ShowAllCommunication"/>
+                                </MultiBinding>
+                            </Button.Visibility>
+                            <StackPanel HorizontalAlignment="Center">
+                                <Border Background="#F5C400" CornerRadius="8" Width="36" Height="36">
+                                    <TextBlock Text="&#xE902;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                              Foreground="#1A1A1A" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="Guilded" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                          Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                            </StackPanel>
+                        </Button>
+                        <!-- Ventrilo -->
+                        <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchVentriloCommand}"
+                                Opacity="{Binding IsVentriloInstalled, Converter={x:Static local:InstalledToOpacityConverter.Instance}}">
+                            <Button.Visibility>
+                                <MultiBinding Converter="{x:Static local:AppVisibilityConverter.Instance}">
+                                    <Binding Path="IsVentriloInstalled"/>
+                                    <Binding Path="ShowAllCommunication"/>
+                                </MultiBinding>
+                            </Button.Visibility>
+                            <StackPanel HorizontalAlignment="Center">
+                                <Border Background="#00A0D1" CornerRadius="8" Width="36" Height="36">
+                                    <TextBlock Text="&#xE1D6;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                              Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="Ventrilo" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                          Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                            </StackPanel>
+                        </Button>
+                        <!-- Mumble -->
+                        <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchMumbleCommand}"
+                                Opacity="{Binding IsMumbleInstalled, Converter={x:Static local:InstalledToOpacityConverter.Instance}}">
+                            <Button.Visibility>
+                                <MultiBinding Converter="{x:Static local:AppVisibilityConverter.Instance}">
+                                    <Binding Path="IsMumbleInstalled"/>
+                                    <Binding Path="ShowAllCommunication"/>
+                                </MultiBinding>
+                            </Button.Visibility>
+                            <StackPanel HorizontalAlignment="Center">
+                                <Border Background="#4A90D9" CornerRadius="8" Width="36" Height="36">
+                                    <TextBlock Text="&#xE767;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                              Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="Mumble" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                          Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                            </StackPanel>
+                        </Button>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- ==================== ROW 2: Streaming + Utilities + Web Shortcuts ==================== -->
+            <Grid Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Streaming & Recording Section -->
+                <Border Grid.Column="0" Style="{StaticResource GlassCard}" Margin="0,0,8,0" Padding="14,12" MinHeight="140">
+                    <StackPanel>
+                        <!-- Section Header -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <Ellipse Width="6" Height="6" Margin="0,0,8,0" VerticalAlignment="Center">
+                                <Ellipse.Fill>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#EF4444" Offset="0"/>
+                                        <GradientStop Color="#F87171" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Ellipse.Fill>
+                            </Ellipse>
+                            <TextBlock Text="STREAMING &amp; RECORDING" FontSize="10" FontWeight="SemiBold"
+                                      Foreground="#6E7681" VerticalAlignment="Center" FontFamily="Segoe UI Variable"/>
+                            <ToggleButton Style="{StaticResource PremiumToggle}"
+                                         IsChecked="{Binding ShowAllStreaming, Mode=TwoWay}" Margin="12,0,0,0"/>
+                        </StackPanel>
+
+                        <!-- Streaming Tiles -->
+                        <WrapPanel Orientation="Horizontal">
+                            <!-- OBS -->
+                            <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchOBSCommand}">
+                                <Button.Visibility>
+                                    <MultiBinding Converter="{x:Static local:AppVisibilityConverter.Instance}">
+                                        <Binding Path="IsOBSInstalled"/>
+                                        <Binding Path="ShowAllStreaming"/>
+                                    </MultiBinding>
+                                </Button.Visibility>
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Background="#302E31" CornerRadius="8" Width="36" Height="36">
+                                        <TextBlock Text="&#xE714;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                                  Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="OBS" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                              Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                                </StackPanel>
+                            </Button>
+                            <!-- Streamlabs -->
+                            <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchStreamlabsCommand}">
+                                <Button.Visibility>
+                                    <MultiBinding Converter="{x:Static local:AppVisibilityConverter.Instance}">
+                                        <Binding Path="IsStreamlabsInstalled"/>
+                                        <Binding Path="ShowAllStreaming"/>
+                                    </MultiBinding>
+                                </Button.Visibility>
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Background="#80F5D2" CornerRadius="8" Width="36" Height="36">
+                                        <TextBlock Text="&#xE7F4;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                                  Foreground="#1A1A1A" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Streamlabs" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                              Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                                </StackPanel>
+                            </Button>
+                            <!-- ShadowPlay -->
+                            <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchShadowPlayCommand}">
+                                <Button.Visibility>
+                                    <MultiBinding Converter="{x:Static local:AppVisibilityConverter.Instance}">
+                                        <Binding Path="IsShadowPlayInstalled"/>
+                                        <Binding Path="ShowAllStreaming"/>
+                                    </MultiBinding>
+                                </Button.Visibility>
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Background="#76B900" CornerRadius="8" Width="36" Height="36">
+                                        <TextBlock Text="&#xE8B8;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                                  Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="ShadowPlay" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                              Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                                </StackPanel>
+                            </Button>
+                            <!-- Medal -->
+                            <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchMedalCommand}">
+                                <Button.Visibility>
+                                    <MultiBinding Converter="{x:Static local:AppVisibilityConverter.Instance}">
+                                        <Binding Path="IsMedalInstalled"/>
+                                        <Binding Path="ShowAllStreaming"/>
+                                    </MultiBinding>
+                                </Button.Visibility>
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Background="#FFD700" CornerRadius="8" Width="36" Height="36">
+                                        <TextBlock Text="&#xE735;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                                  Foreground="#1A1A1A" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Medal" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                              Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                                </StackPanel>
+                            </Button>
+                            <!-- Xbox Game Bar -->
+                            <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchXboxGameBarCommand}">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Background="#107C10" CornerRadius="8" Width="36" Height="36">
+                                        <TextBlock Text="&#xE7FC;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                                  Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Game Bar" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                              Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                                </StackPanel>
+                            </Button>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Gaming Utilities Section -->
+                <Border Grid.Column="1" Style="{StaticResource GlassCard}" Margin="0,0,8,0" Padding="14,12" MinHeight="140">
+                    <StackPanel>
+                        <!-- Section Header -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <Ellipse Width="6" Height="6" Margin="0,0,8,0" VerticalAlignment="Center">
+                                <Ellipse.Fill>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#22C55E" Offset="0"/>
+                                        <GradientStop Color="#4ADE80" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Ellipse.Fill>
+                            </Ellipse>
+                            <TextBlock Text="GAMING UTILITIES" FontSize="10" FontWeight="SemiBold"
+                                      Foreground="#6E7681" VerticalAlignment="Center" FontFamily="Segoe UI Variable"/>
+                            <ToggleButton Style="{StaticResource PremiumToggle}"
+                                         IsChecked="{Binding ShowAllUtilities, Mode=TwoWay}" Margin="12,0,0,0"/>
+                        </StackPanel>
+
+                        <!-- Utilities Tiles -->
+                        <WrapPanel Orientation="Horizontal">
+                            <!-- MSI Afterburner -->
+                            <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchMSIAfterburnerCommand}">
+                                <Button.Visibility>
+                                    <MultiBinding Converter="{x:Static local:AppVisibilityConverter.Instance}">
+                                        <Binding Path="IsMSIAfterburnerInstalled"/>
+                                        <Binding Path="ShowAllUtilities"/>
+                                    </MultiBinding>
+                                </Button.Visibility>
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Background="#FF0000" CornerRadius="8" Width="36" Height="36">
+                                        <TextBlock Text="&#xE9F5;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                                  Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Afterburner" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                              Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                                </StackPanel>
+                            </Button>
+                            <!-- GeForce Experience -->
+                            <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchGeForceExperienceCommand}">
+                                <Button.Visibility>
+                                    <MultiBinding Converter="{x:Static local:AppVisibilityConverter.Instance}">
+                                        <Binding Path="IsGeForceExperienceInstalled"/>
+                                        <Binding Path="ShowAllUtilities"/>
+                                    </MultiBinding>
+                                </Button.Visibility>
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Background="#76B900" CornerRadius="8" Width="36" Height="36">
+                                        <TextBlock Text="&#xE945;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                                  Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="GeForce" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                              Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                                </StackPanel>
+                            </Button>
+                            <!-- AMD Adrenalin -->
+                            <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchAMDAdrenalinCommand}">
+                                <Button.Visibility>
+                                    <MultiBinding Converter="{x:Static local:AppVisibilityConverter.Instance}">
+                                        <Binding Path="IsAMDAdrenalinInstalled"/>
+                                        <Binding Path="ShowAllUtilities"/>
+                                    </MultiBinding>
+                                </Button.Visibility>
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Background="#ED1C24" CornerRadius="8" Width="36" Height="36">
+                                        <TextBlock Text="&#xE950;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                                  Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Adrenalin" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                              Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                                </StackPanel>
+                            </Button>
+                            <!-- Razer Cortex -->
+                            <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchRazerCortexCommand}">
+                                <Button.Visibility>
+                                    <MultiBinding Converter="{x:Static local:AppVisibilityConverter.Instance}">
+                                        <Binding Path="IsRazerCortexInstalled"/>
+                                        <Binding Path="ShowAllUtilities"/>
+                                    </MultiBinding>
+                                </Button.Visibility>
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Background="#44D62C" CornerRadius="8" Width="36" Height="36">
+                                        <TextBlock Text="&#xE7C1;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                                  Foreground="#1A1A1A" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Cortex" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                              Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                                </StackPanel>
+                            </Button>
+                            <!-- RTSS -->
+                            <Button Style="{StaticResource UltraCompactTile}" Command="{Binding LaunchRTSSCommand}">
+                                <Button.Visibility>
+                                    <MultiBinding Converter="{x:Static local:AppVisibilityConverter.Instance}">
+                                        <Binding Path="IsRTSSInstalled"/>
+                                        <Binding Path="ShowAllUtilities"/>
+                                    </MultiBinding>
+                                </Button.Visibility>
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Border Background="#0066CC" CornerRadius="8" Width="36" Height="36">
+                                        <TextBlock Text="&#xE9D9;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                                  Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="RTSS" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                              Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"/>
+                                </StackPanel>
+                            </Button>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Web Shortcuts Section -->
+                <Border Grid.Column="2" Style="{StaticResource GlassCard}" Padding="14,12" MinWidth="280" MinHeight="140">
+                    <StackPanel>
+                        <!-- Section Header -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <Ellipse Width="6" Height="6" Margin="0,0,8,0" VerticalAlignment="Center">
+                                <Ellipse.Fill>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#F97316" Offset="0"/>
+                                        <GradientStop Color="#FB923C" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Ellipse.Fill>
+                            </Ellipse>
+                            <TextBlock Text="WEB SHORTCUTS" FontSize="10" FontWeight="SemiBold"
+                                      Foreground="#6E7681" VerticalAlignment="Center" FontFamily="Segoe UI Variable"/>
+                            <Button Style="{StaticResource EditButton}" Margin="12,0,0,0" Command="{Binding EditWebShortcutsCommand}"/>
+                        </StackPanel>
+
+                        <!-- Web Shortcut Tiles - Dynamic from WebShortcuts collection -->
+                        <ItemsControl ItemsSource="{Binding WebShortcuts}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Style="{StaticResource UltraCompactTile}"
+                                            Command="{Binding DataContext.OpenWebShortcutCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                            CommandParameter="{Binding}">
+                                        <StackPanel HorizontalAlignment="Center">
+                                            <Border Background="{Binding IconColor, Converter={StaticResource HexColorToBrushConverter}}" CornerRadius="8" Width="36" Height="36">
+                                                <TextBlock Text="{Binding IconGlyph}" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                                                          Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <TextBlock Text="{Binding Name}" FontSize="9" Foreground="#8B949E" HorizontalAlignment="Center"
+                                                      Margin="0,6,0,0" FontWeight="Medium" FontFamily="Segoe UI Variable"
+                                                      MaxWidth="70" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+        </Grid>
+    </Grid>
+</Page>

@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet --version:*)",
+      "Bash(/c/Program Files/dotnet/dotnet --list-sdks)",
+      "Bash(dotnet restore:*)",
+      "Bash(dotnet build:*)",
+      "Bash(dotnet run:*)",
+      "Read(//c/Program Files (x86)/Steam/appcache/librarycache/12210/**)",
+      "Read(//c/Program Files (x86)/Steam/appcache/librarycache/**)",
+      "Bash(fi)",
+      "Bash(done)",
+      "Read(//c/Program Files (x86)/**)",
+      "Bash(ls:*)",
+      "Bash(taskkill:*)",
+      "Read(//c/Program Files (x86)/Steam/userdata/324568363/config/**)",
+      "Read(//c/Program Files (x86)/Steam/userdata/**)",
+      "Read(//c/Program Files (x86)/Steam/userdata/324568363/7/remote/**)",
+      "Bash(curl:*)",
+      "Bash(Get-Process OMNIA -ErrorAction SilentlyContinue)",
+      "Bash(Stop-Process -Force)",
+      "Bash(powershell -Command \"Get-Process | Where-Object {$_ProcessName -eq ''OMNIA''} | Stop-Process -Force\")",
+      "Read(//c/Users/thebr/OneDrive/Desktop//**)",
+      "Bash(powershell -Command \"Stop-Process -Name OMNIA -Force\")",
+      "Read(//c/Users/thebr/OneDrive/Desktop/**)",
+      "Bash(powershell -Command:*)",
+      "Bash(dotnet clean:*)",
+      "Bash(cat:*)",
+      "Bash(powershell \"Stop-Process -Id 20712 -Force\")",
+      "Bash(powershell \"Stop-Process -Name OMNIA -Force -ErrorAction SilentlyContinue\")",
+      "Bash(powershell \"Stop-Process -Id 21580 -Force\")",
+      "Bash(powershell:*)",
+      "Bash(exit 0)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

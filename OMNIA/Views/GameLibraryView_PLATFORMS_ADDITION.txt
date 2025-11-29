@@ -1,0 +1,85 @@
+<!-- Add these 7 new platform buttons after the UBISOFT button in GameLibraryView.xaml (after line 136) -->
+
+            <!-- BATTLE.NET Button -->
+            <Button Style="{Binding IsBattleNetActive, Converter={StaticResource BoolToButtonStyleConverter}}"
+                    Command="{Binding FilterCommand}" CommandParameter="BattleNet"
+                    Margin="0,0,12,0" Padding="16,10">
+                <StackPanel Orientation="Horizontal">
+                    <Border Background="#148EFF" CornerRadius="9" Width="18" Height="18" Margin="0,0,8,0" VerticalAlignment="Center">
+                        <TextBlock Text="B" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="BATTLE.NET" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+
+            <!-- ROCKSTAR Button -->
+            <Button Style="{Binding IsRockstarActive, Converter={StaticResource BoolToButtonStyleConverter}}"
+                    Command="{Binding FilterCommand}" CommandParameter="Rockstar"
+                    Margin="0,0,12,0" Padding="16,10">
+                <StackPanel Orientation="Horizontal">
+                    <Border Background="#FCAF17" CornerRadius="9" Width="18" Height="18" Margin="0,0,8,0" VerticalAlignment="Center">
+                        <TextBlock Text="R" Foreground="Black" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="ROCKSTAR" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+
+            <!-- RIOT CLIENT Button -->
+            <Button Style="{Binding IsRiotClientActive, Converter={StaticResource BoolToButtonStyleConverter}}"
+                    Command="{Binding FilterCommand}" CommandParameter="RiotClient"
+                    Margin="0,0,12,0" Padding="16,10">
+                <StackPanel Orientation="Horizontal">
+                    <Border Background="#D32936" CornerRadius="9" Width="18" Height="18" Margin="0,0,8,0" VerticalAlignment="Center">
+                        <TextBlock Text="R" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="RIOT CLIENT" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+
+            <!-- PARADOX Button -->
+            <Button Style="{Binding IsParadoxActive, Converter={StaticResource BoolToButtonStyleConverter}}"
+                    Command="{Binding FilterCommand}" CommandParameter="Paradox"
+                    Margin="0,0,12,0" Padding="16,10">
+                <StackPanel Orientation="Horizontal">
+                    <Border Background="#E30613" CornerRadius="9" Width="18" Height="18" Margin="0,0,8,0" VerticalAlignment="Center">
+                        <TextBlock Text="P" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="PARADOX" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+
+            <!-- AMAZON GAMES Button -->
+            <Button Style="{Binding IsAmazonGamesActive, Converter={StaticResource BoolToButtonStyleConverter}}"
+                    Command="{Binding FilterCommand}" CommandParameter="AmazonGames"
+                    Margin="0,0,12,0" Padding="16,10">
+                <StackPanel Orientation="Horizontal">
+                    <Border Background="#FF9900" CornerRadius="9" Width="18" Height="18" Margin="0,0,8,0" VerticalAlignment="Center">
+                        <TextBlock Text="A" Foreground="Black" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="AMAZON" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+
+            <!-- ITCH.IO Button -->
+            <Button Style="{Binding IsItchActive, Converter={StaticResource BoolToButtonStyleConverter}}"
+                    Command="{Binding FilterCommand}" CommandParameter="Itch"
+                    Margin="0,0,12,0" Padding="16,10">
+                <StackPanel Orientation="Horizontal">
+                    <Border Background="#FA5C5C" CornerRadius="9" Width="18" Height="18" Margin="0,0,8,0" VerticalAlignment="Center">
+                        <TextBlock Text="i" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="ITCH.IO" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+
+            <!-- HUMBLE Button -->
+            <Button Style="{Binding IsHumbleActive, Converter={StaticResource BoolToButtonStyleConverter}}"
+                    Command="{Binding FilterCommand}" CommandParameter="Humble"
+                    Padding="16,10">
+                <StackPanel Orientation="Horizontal">
+                    <Border Background="#CC2929" CornerRadius="9" Width="18" Height="18" Margin="0,0,8,0" VerticalAlignment="Center">
+                        <TextBlock Text="H" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="HUMBLE" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
